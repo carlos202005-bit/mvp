@@ -1,0 +1,138 @@
+{
+  "name": "Anime Satire MVP (Local + Agnes AI Free)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "Ejecutar Manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-project",
+              "name": "project_dir",
+              "value": "/Users/loayza/.gemini/antigravity/scratch/anime-satire-mvp",
+              "type": "string"
+            },
+            {
+              "id": "cfg-mode",
+              "name": "input_flag",
+              "value": "--demo",
+              "type": "string"
+            },
+            {
+              "id": "cfg-provider",
+              "name": "provider",
+              "value": "placeholder",
+              "type": "string"
+            },
+            {
+              "id": "cfg-aspect",
+              "name": "aspect",
+              "value": "9:16",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-config-1",
+      "name": "Configuración",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "command": "=cd \"{{ $json.project_dir }}\" && source .venv/bin/activate && python3 -m src.run_mvp {{ $json.input_flag }} --provider {{ $json.provider }} --aspect {{ $json.aspect }}"
+      },
+      "id": "exec-mvp-1",
+      "name": "Generar Video Anime",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "out-path",
+              "name": "video_path",
+              "value": "={{ $('Configuración').item.json.project_dir }}/output/final_anime_satire.mp4",
+              "type": "string"
+            },
+            {
+              "id": "out-log",
+              "name": "log",
+              "value": "={{ $json.stdout }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-result-1",
+      "name": "Resultado",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        940,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Ejecutar Manual": {
+      "main": [
+        [
+          {
+            "node": "Configuración",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuración": {
+      "main": [
+        [
+          {
+            "node": "Generar Video Anime",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generar Video Anime": {
+      "main": [
+        [
+          {
+            "node": "Resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

@@ -1,0 +1,44 @@
+{
+  "title": "La Conferencia del Siglo: Operación Excusa Suprema",
+  "aspect": "9:16",
+  "style": "90s dramatic shonen anime satire, exaggerated expressions, bold black ink outlines, vibrant cel shading, parody comedy",
+  "disclaimer": "Sátira / parodia ficticia generada con IA",
+  "scenes": [
+    {
+      "id": 1,
+      "character": "NARRADOR",
+      "emotion": "epico",
+      "dialogue": "En el reino de los baches eternos, una nueva promesa estaba por nacer...",
+      "camera_effect": "zoom_in",
+      "seconds": 5,
+      "anime_prompt": "90s shonen anime dramatic establishing shot of a fictional crowded city plaza under storm clouds, glowing golden spotlight on a tiny podium, speed lines, exaggerated comic atmosphere, bold cel shading, no text"
+    },
+    {
+      "id": 2,
+      "character": "POLITICO",
+      "emotion": "dramatico",
+      "dialogue": "¡No es que falte presupuesto! ¡Es que el presupuesto está practicando teletrabajo desde otro plano astral!",
+      "camera_effect": "shake",
+      "seconds": 6,
+      "anime_prompt": "Dramatic anime close-up of a fictional pompous politician wearing an oversized suit and glowing anime glasses adjustment pose, intense purple lightning aura behind him, sweat drops, comedic shonen parody style, vibrant cel shading, no text"
+    },
+    {
+      "id": 3,
+      "character": "REPORTERA",
+      "emotion": "shock",
+      "dialogue": "¡Imposible! ¡Su nivel de excusa acaba de superar los nueve mil!",
+      "camera_effect": "flash",
+      "seconds": 5,
+      "anime_prompt": "Comedic anime reaction shot of a shocked fictional news reporter holding a microphone, scouter visor cracking dramatically, exaggerated wide eyes and jaw drop, manga speed lines background, vibrant cel shading, no text"
+    },
+    {
+      "id": 4,
+      "character": "VECINO",
+      "emotion": "chibi",
+      "dialogue": "Mientras tanto, yo solo quería que arreglen el semáforo de mi esquina...",
+      "camera_effect": "zoom_out",
+      "seconds": 5,
+      "anime_prompt": "Cute comedic chibi anime style of a tired everyday citizen holding a coffee mug next to a broken tilting traffic light surrounded by pigeons, awkward silence wind lines, pastel anime parody shading, no text"
+    }
+  ]
+}
